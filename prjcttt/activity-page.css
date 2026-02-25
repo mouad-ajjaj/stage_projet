@@ -1,0 +1,412 @@
+/* Reset and general styles matching prjcttt/ theme */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f5f5f5;
+  padding: 20px;
+  line-height: 1.6;
+  color: #333;
+}
+
+.content {
+  padding: 20px 0;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.container {
+  padding: 0 15px;
+}
+
+/* Header and title */
+h1 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* Back button styling matching add-project.css */
+button[onclick="history.back()"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  background: #313c7c;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  margin-bottom: 20px;
+}
+
+button[onclick="history.back()"]:hover {
+  background: #263278;
+}
+
+/* Table responsive wrapper */
+.table-responsive {
+  overflow-x: auto;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Custom table styles adapted from prjcttt/style.css and projects-list.css */
+.table {
+  width: 100%;
+  margin-bottom: 0;
+  background-color: transparent;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.custom-table {
+  min-width: 600px; /* Adjusted for activity columns */
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.custom-table thead th {
+  padding: 12px 15px;
+  text-align: center;
+  border: none;
+  background: #313c7c;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.custom-table tbody tr {
+  transition: background-color 0.3s ease;
+}
+
+.custom-table tbody tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+.custom-table tbody tr:hover {
+  background: #f0f0f0;
+}
+
+.custom-table tbody td {
+  padding: 12px 15px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+  color: #333;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.bg-white {
+  background-color: #fff !important;
+}
+
+/* Alert styles from projects-list.css */
+.alert-icon {
+  color: #ff0000;
+  font-weight: bold;
+  text-align: center;
+  font-size: 24px;
+  text-shadow: 0 0 2px #ff0000;
+}
+
+.alert-btn {
+  background: #ff0000;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+  transition: 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.alert-btn:hover {
+  box-shadow: 0 0 15px #ff0000, 0 0 30px #ff0000;
+  transform: scale(1.1);
+}
+
+/* View button if needed, matching theme */
+button.viewBtn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #313c7c;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+button.viewBtn:hover {
+  background: #263278;
+}
+
+/* Add activity button */
+.add-activity-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  background: #313c7c;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.2s;
+  margin-left: auto;
+}
+
+.add-activity-btn:hover {
+  background: #263278;
+}
+
+/* Empty state */
+.custom-table tbody td[colspan="3"] {
+  text-align: center;
+  font-style: italic;
+  color: #666;
+  padding: 40px;
+}
+
+/* Collapsible rows */
+.collapsible-row {
+  display: none;
+}
+
+.collapsible-row.show {
+  display: table-row;
+}
+
+.collapse-btn-cell i {
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+/* Project details styles */
+.project-details {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.detail-item:last-child {
+  border-bottom: none;
+}
+
+.detail-item label {
+  font-weight: 600;
+  color: #313c7c;
+  flex: 1;
+}
+
+.detail-item span {
+  flex: 2;
+  text-align: right;
+  color: #333;
+}
+
+/* Modal styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgb(0,0,0);
+  background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+  background-color: #fefefe;
+  margin: 15% auto;
+  padding: 20px 30px;
+  border: 1px solid #888;
+  width: 80%;
+  max-width: 500px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-family: 'Inter', sans-serif;
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.modal h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.modal form {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #444;
+}
+
+.modal input,
+.modal textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 18px;
+  border: 1px solid #dcdfe6;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+
+.modal textarea {
+  height: 100px;
+  resize: none;
+}
+
+.modal input:focus,
+.modal textarea:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.15);
+}
+
+.modal button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  background: #313c7c;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.2s;
+  margin-top: 10px;
+}
+
+.modal button:hover {
+  background: #263278;
+}
+
+/* Indicator rows in modal */
+.indicator-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #f9f9f9;
+}
+
+.indicator-row select,
+.indicator-row input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.indicator-row .remove-indicator-btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  background: #ff0000;
+  color: #fff;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.indicator-row .remove-indicator-btn:hover {
+  background: #cc0000;
+}
+
+#addIndicatorBtn {
+  margin-bottom: 10px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  background: #28a745;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+#addIndicatorBtn:hover {
+  background: #218838;
+}

@@ -1,0 +1,105 @@
+/* General form container */
+form {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 20px 30px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-family: 'Inter', sans-serif;
+}
+
+/* Title */
+form h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Labels */
+form label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #444;
+}
+
+/* Inputs & selects */
+form input,
+form select {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 18px;
+  border: 1px solid #dcdfe6;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+
+/* Fixed-size textarea for description */
+form textarea {
+  width: 100%;
+  height: 100px; /* fixed height */
+  resize: none; /* prevent resizing */
+  padding: 10px 12px;
+  margin-bottom: 18px;
+  border: 1px solid #dcdfe6;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+}
+
+/* Focus effect */
+form input:focus,
+form select:focus,
+form textarea:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.15);
+}
+
+/* Button */
+form button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  background: #313c7c;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.2s;
+  margin-top: 10px; /* add space above button */
+}
+
+form button:hover {
+  background: #263278;
+}
+
+
+/* Back button styling */
+#backBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  background: #313c7c;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.2s;
+  margin-bottom: 20px; /* spacing from form */
+}
+
+#backBtn:hover {
+  background: #263278;
+}

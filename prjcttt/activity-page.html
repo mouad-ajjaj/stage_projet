@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activity Details</title>
+<!-- Font Awesome for collapse arrow -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="activity-page.css">
+</head>
+<body>
+
+<div class="page-header">
+  <h1 id="projectTitle">Project</h1>
+  <button class="add-activity-btn" onclick="openAddActivityModal()">Add Activity</button>
+</div>
+
+<table id="activitiesTable" class="table custom-table bg-white">
+  <thead>
+    <tr>
+      <th scope="col"></th>
+      <th scope="col">Activity Name</th>
+      <th scope="col">Planned End Date</th>
+      <th scope="col">Completion Rate</th>
+      <th scope="col">Difficulties</th>
+    </tr>
+  </thead>
+  <tbody id="activitiesBody">
+    <!-- Dynamic activity rows will be inserted here -->
+  </tbody>
+</table>
+
+<!-- Modal for adding activity -->
+<div id="addActivityModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeAddActivityModal()">&times;</span>
+    <h2>Add New Activity</h2>
+    <form id="addActivityForm">
+      <label for="activityName">Activity Name:</label>
+      <input type="text" id="activityName" required>
+
+      <label for="endDate">Planned End Date:</label>
+      <input type="date" id="endDate" required>
+
+      <label for="commentaire">Commentaire:</label>
+      <textarea id="commentaire"></textarea>
+
+      <h3>Indicators</h3>
+      <div id="indicatorsContainer">
+        <!-- Dynamic indicator rows will be added here -->
+      </div>
+      <button type="button" id="addIndicatorBtn">Add Indicator</button>
+
+      <button type="submit">Add Activity</button>
+    </form>
+  </div>
+</div>
+
+<script src="activity-page.js"></script>
+
+<script>
+// ===== Load Projects from sessionStorage =====
+let projects = JSON.parse(sessionStorage.getItem('projects')) || [];
+
+// ===== Get Project ID from URL =====
+const urlParams = new URLSearchParams(window.location.search);
+const projectId = parseInt(urlParams.get("projectId")) || 1;
+
+// ===== Find Project =====
+let project = projects.find(p => p.id === projectId);
+
+if (!project) {
+  // Create a placeholder project if not found
+  project = {
+    id: projectId,
+    titre: 'Projet ' + projectId,
+    activities: []
+  };
+  projects.push(project);
+  sessionStorage.setItem('projects', JSON.stringify(projects));
+}
+
+document.getElementById("projectTitle").textContent = project.titre;
+renderActivities();
+attachCollapse();
+
+// ===== Render Activities =====
+function renderActivities() {
+  const activitiesBody = document.getElementById("activitiesBody");
+  activitiesBody.innerHTML = "";
+
+  if (project.activities.length === 0) {
+    activitiesBody.innerHTML = '<tr><td colspan="5">No activities yet.</td></tr>';
+    return;
+  }
+
+  project.activities.forEach((activity, index) => {
+    // Calculate combined completion rate
+    const totalDesired = activity.indicators.reduce((sum, ind) => sum + ind.desired, 0);
+    const totalAchieved = activity.indicators.reduce((sum, ind) => sum + ind.achieved, 0);
+    const combinedCompletion = totalDesired ? Math.round((totalAchieved / totalDesired) * 100) : 0;
+
+    // Main activity row
+    const activityRow = document.createElement("tr");
+    activityRow.classList.add("activity-row");
+    activityRow.innerHTML = `
+      <td class="collapse-btn-cell"><i class="fa-solid fa-chevron-down"></i></td>
+      <td>${activity.name}</td>
+      <td>${activity.endDate}</td>
+      <td>${combinedCompletion}%</td>
+      <td>${activity.commentaire}</td>
+    `;
+    activitiesBody.appendChild(activityRow);
+
+    // Collapsible indicators row
+    const collapsibleRow = document.createElement("tr");
+    collapsibleRow.classList.add("collapsible-row");
+    collapsibleRow.innerHTML = `
+      <td colspan="5">
+        <table class="table custom-table indicators-table">
+          <thead>
+            <tr>
+              <th>Indicator</th>
+              <th>Valeur Cible</th>
+              <th>Valeur Finale</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${activity.indicators.map(ind => `
+              <tr>
+                <td>${ind.name}</td>
+                <td>${ind.desired}</td>
+                <td>${ind.achieved}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </td>
+    `;
+    activitiesBody.appendChild(collapsibleRow);
+  });
+}
+
+// ===== Dynamic Indicators =====
+function addIndicatorRow(type = 'numeric', name = '', desired = 0, achieved = 0) {
+  const container = document.getElementById('indicatorsContainer');
+  const row = document.createElement('div');
+  row.classList.add('indicator-row');
+  row.innerHTML = `
+    <select class="indicator-type">
+      <option value="numeric" ${type === 'numeric' ? 'selected' : ''}>Numeric</option>
+      <option value="percentage" ${type === 'percentage' ? 'selected' : ''}>Percentage</option>
+    </select>
+    <input type="text" class="indicator-name" placeholder="Indicator Name" value="${name}">
+    <input type="number" class="indicator-desired" placeholder="Valeur Cible" value="${desired}" min="0" required>
+    <input type="number" class="indicator-achieved" placeholder="Valeur Finale" value="${achieved}" min="0" required>
+    <button type="button" class="remove-indicator-btn">Remove</button>
+  `;
+  container.appendChild(row);
+
+  // Attach remove event
+  row.querySelector('.remove-indicator-btn').addEventListener('click', () => {
+    container.removeChild(row);
+  });
+
+  // Set max for percentage
+  const typeSelect = row.querySelector('.indicator-type');
+  const achievedInput = row.querySelector('.indicator-achieved');
+  function updateMax() {
+    if (typeSelect.value === 'percentage') {
+      achievedInput.max = 100;
+    } else {
+      achievedInput.removeAttribute('max');
+    }
+  }
+  typeSelect.addEventListener('change', updateMax);
+  updateMax(); // initial
+}
+
+// ===== Modal Functions =====
+function openAddActivityModal() {
+  document.getElementById("addActivityModal").style.display = "block";
+  // Clear previous
+  document.getElementById('indicatorsContainer').innerHTML = '';
+  // Add one default
+  addIndicatorRow();
+}
+
+function closeAddActivityModal() {
+  document.getElementById("addActivityModal").style.display = "none";
+}
+
+// Add indicator button
+document.getElementById('addIndicatorBtn').addEventListener('click', () => {
+  addIndicatorRow();
+});
+
+// ===== Attach Collapse Behavior =====
+function attachCollapse() {
+  const activityRows = document.querySelectorAll('.activity-row');
+
+  activityRows.forEach(row => {
+    const collapseBtn = row.querySelector('.collapse-btn-cell i');
+    const nextRow = row.nextElementSibling;
+
+    if (nextRow && nextRow.classList.contains('collapsible-row')) {
+      collapseBtn.addEventListener('click', () => {
+        const isExpanded = row.classList.contains('expanded');
+
+        if (isExpanded) {
+          // Collapse
+          nextRow.classList.remove('show');
+          row.classList.remove('expanded');
+          collapseBtn.style.transform = 'rotate(0deg)';
+        } else {
+          // Expand
+          nextRow.classList.add('show');
+          row.classList.add('expanded');
+          collapseBtn.style.transform = 'rotate(180deg)';
+        }
+      });
+    }
+  });
+}
+
+// ===== Add Activity Form =====
+document.getElementById("addActivityForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("activityName").value;
+  const endDate = document.getElementById("endDate").value;
+  const commentaire = document.getElementById("commentaire").value;
+
+  // Collect indicators
+  const indicators = [];
+  document.querySelectorAll('.indicator-row').forEach(row => {
+    const type = row.querySelector('.indicator-type').value;
+    const indName = row.querySelector('.indicator-name').value;
+    const desired = parseFloat(row.querySelector('.indicator-desired').value) || 0;
+    const achieved = parseFloat(row.querySelector('.indicator-achieved').value) || 0;
+    indicators.push({ type, name: indName, desired, achieved });
+  });
+
+  const newActivity = {
+    name: name,
+    endDate: endDate,
+    commentaire: commentaire,
+    indicators: indicators
+  };
+
+  project.activities.push(newActivity);
+
+  // Update projects in sessionStorage
+  projects = projects.map(p => p.id === project.id ? project : p);
+  sessionStorage.setItem('projects', JSON.stringify(projects));
+
+  // Refresh activities
+  renderActivities();
+  attachCollapse();
+
+  // Close modal
+  closeAddActivityModal();
+
+  // Reset form
+  document.getElementById("addActivityForm").reset();
+});
+</script>
+</body>
+</html>

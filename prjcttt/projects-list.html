@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Fonts -->
+   
+
+    
+    
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="projects-list.css">
+
+    <title>Liste des projets</title>
+  </head>
+  <body>
+
+    <div class="content">
+      <div class="container">
+        <h2 class="mb-5 text-dark">Liste des projets</h2>
+
+        <div class="table-responsive">
+          <table class="table table-striped custom-table bg-white">
+            <thead>
+              <tr>
+                <th scope="col">Nom du projet</th>
+                <th scope="col">Date de début</th>
+                <th scope="col">Date de fin prévue</th>
+                <th scope="col">Progression</th>
+                <th scope="col">Mise à jour trimestrielle</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="projectsContainer">
+              <!-- JS will inject project rows here -->
+            </tbody>
+          </table>
+        </div>
+
+        <button class="add-project-btn" onclick="window.location.href='add-project.html'">Ajouter un projet</button>
+      </div>
+    </div>
+
+    
+    <script src="project-list.js"></script>
+    
+
+  </body>
+</html>

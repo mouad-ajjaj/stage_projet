@@ -1,0 +1,466 @@
+/* Reset defaults */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+body{
+  margin: 0;
+  display: flex;
+  
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+
+}
+
+/* Header styling */
+
+.content-wrapper {
+  display: flex; /* sidebar + main content side by side */
+  flex: 1; 
+        /* take remaining height */
+}
+
+
+/* App name */
+.app-name {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+/* Subtitle */
+.app-sub {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #6c757d;
+}
+
+/* Header actions (buttons) */
+
+/* ==== Modern Sidebar Styling (Adapted) ==== */
+/* ==== Modern Sidebar Styling (Fixed Alignment) ==== */
+/* ==== Sidebar Fixed Layout ==== */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 220px;
+  background: #fff;
+  padding: 1rem 0;
+  box-sizing: border-box;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sidebar title */
+.sidebar h3 {
+  margin: 0;
+  padding: 0 20px 20px 20px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #333;
+  border-bottom: 1px solid #eee;
+}
+
+/* Wrapper for menu → grows and sticks to top */
+.sidebar .menu-wrapper {
+  flex: 1;                 /* take all available vertical space */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* items stick to top */
+}
+
+/* Sidebar menu list */
+.sidebar .menu-wrapper ul {
+  list-style: none;
+  padding: 0 10px;
+  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sidebar .menu-wrapper ul li {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+  font-size: 15px;
+  font-weight: 500;
+  color: #707070;
+}
+
+.sidebar .menu-wrapper ul li:hover {
+  background: #4070f4; 
+  color: #fff;
+}
+
+.sidebar .menu-wrapper ul li i {
+  font-size: 18px;
+  margin-right: 12px;
+  color: inherit;
+}
+
+.sidebar .menu-wrapper ul li.active {
+  background: #4070f4;
+  color: #fff;
+}
+
+/* Logout section stays pinned at bottom */
+.sidebar .logout-section {
+  list-style: none;
+  padding: 0 10px;
+  margin: 20px 0;
+}
+
+.sidebar .logout-section li {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+  font-size: 15px;
+  font-weight: 500;
+  color: #707070;
+}
+
+.sidebar .logout-section li:hover {
+  background: #4070f4;
+  color: #fff;
+}
+
+.sidebar .logout-section li i {
+  font-size: 18px;
+  margin-right: 12px;
+}
+
+.main-content {
+   margin-left: 220px;   /* ✅ same offset as header */
+  flex: 1;
+  padding: 20px;
+  background-color: #fff;
+}
+main{
+     margin-left: 220px;                 /* offset for sidebar */
+  width: calc(100% - 220px);          /* full width minus sidebar */
+  min-height: 100vh;
+  padding: 20px;                      /* some breathing room */
+  box-sizing: border-box;
+  background: #f5f6fa;                
+}
+.project-history {
+    background: #fff;
+  border-radius: 10px;
+  padding: 20px;             /* inner padding for content */
+  margin: 20px;              /* space from edges of main */
+  width: calc(100% - 40px);  /* take full width minus margin */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+/* Buttons styling */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.2s ease;
+  
+}
+
+/* Primary button with light blue color */
+.btn.primary {
+  background-color: #a9bbd0; /* light blue */
+  color: #fff;
+  font-weight: 500;
+  margin-left: 87%;
+  
+  
+}
+
+.btn.primary:hover {
+  background-color: #313c7c; /* dark blue */
+}
+ .edit-btn,
+.delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+  font-size: 18px;
+  color: white;
+}
+
+.edit-btn {
+  
+  background-color: #313c7c;  /* red */
+}
+.edit-btn:hover{
+  background-color: #061569;
+}
+.delete-btn{
+  background-color: #b71c1c;
+}
+.delete-btn:hover{
+  background-color: #850a0a;
+}
+
+/* Ensure the icon itself doesn't mess with positioning */
+.icon-btn i,
+.icon-btn svg {
+  margin: 0;
+  padding: 0;
+  line-height: 1;    /* remove extra vertical space */
+  display: block;    /* prevent inline spacing issues */
+}
+
+
+/* Project list styling */
+#project-list {
+  margin-top: 20px;
+  max-height: 400px; /* Adjust as needed */
+  overflow-y: auto;
+  padding: 10px;
+  background-color: #f9f9f9;
+  border-radius: 6px;
+}
+
+/* Remove table look - make it a list */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: none;
+
+}
+body {
+  background: #f5f6fa;
+}
+
+table th,
+table td {
+  text-align: left;
+  padding: 12px 15px;
+  border: none;
+  border-bottom: 1px solid #bbbbbb; /* Thin line between rows */
+}
+table th{
+   background-color: #f9f9f9;
+  border-bottom: 2px solid #bbbbbb;
+   font-weight: 600;
+}
+
+
+
+table tbody tr:hover {
+  background-color: #eeecec;
+}
+/* ===== FORM INPUTS ===== */
+form label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #333;
+}
+
+form input,
+form textarea,
+form select {
+  width: 100%;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #fafafa;
+  transition: all 0.25s ease-in-out;
+}
+
+/* Focus effect */
+form input:focus,
+form textarea:focus,
+form select:focus {
+  border-color: #313c7c;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(49, 60, 124, 0.15);
+  outline: none;
+}
+
+/* Step alignment */
+.form-step {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+/* Smooth step transition */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.form-step.active {
+  display: block;
+}
+
+/* Styling for action buttons in the list */
+
+.modal {
+  display: none; /* stays hidden by default */
+  position: fixed;
+  z-index: 100;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+
+  /* Overlay effect */
+  background: rgba(0, 0, 0, 0.3);        /* make it lighter so blur shows */
+  backdrop-filter: blur(6px);            /* stronger blur */
+  -webkit-backdrop-filter: blur(6px);    /* Safari support */
+  transition: background 0.3s ease;
+}
+.modal-header h2{
+   font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+   font-size: 23px;
+   color: #061569;
+   padding: 40px 10px;
+  display: flex;
+  flex-direction: column;
+  
+}
+
+.modal-content {
+  background: #fdfdfd; /* cleaner white for contrast */
+  margin: 10% auto;     /* slightly less margin so it feels centered */
+  padding: 30px;
+  border-radius: 15px;
+  max-width: 100%;
+  width: 550px;
+  position: relative;
+  padding-bottom: 170px;
+
+  /* Elevation */
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+
+  /* Smooth appear animation */
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  font-size: 25px;
+  font-weight: bold;
+  color: #333;                 /* normal X color */
+  cursor: pointer;
+  transition: all 0.25s ease-in-out;
+  line-height: 1;
+  background: transparent;
+  border: none;
+  padding: 5px;                /* some clickable area */
+  border-radius: 50%;          /* for hover circle */
+}
+
+.close:hover {
+  color: #313c7c;             /* same hover color vibe as arrows */
+  transform: scale(1.2); 
+}
+
+
+
+.modal-footer {
+  position: absolute;       /* position relative to modal */
+  bottom: 20px;             /* distance from bottom */
+  right: 20px;              /* distance from right */
+  display: flex;            /* put buttons side by side */
+  gap: 10px;                /* space between buttons */
+}
+
+/* Buttons themselves */
+.prev-btn, .next-btn {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  background: #e6f2fa;        /* keep your original background */
+  border: 2px solid #a9bbd0;  /* subtle border for modern look */
+  border-radius: 50%;          /* circular */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1); /* soft shadow */
+  transition: all 0.25s ease-in-out;
+}
+
+.prev-btn:hover, .next-btn:hover {
+  background: #d0e8f7;        /* your hover background */
+  border-color: #313c7c;      /* subtle border change on hover */
+  color: #111;                 /* slightly darker arrow on hover */
+}
+
+/* Keep the arrow icon but scale it and center it better */
+.prev-btn i, .next-btn i {
+  font-size: 16px;  /* slightly bigger for visibility */
+  color: #333;      /* your arrow color */
+  display: inline-block;
+  line-height: 1;
+  transition: color 0.25s ease-in-out;
+}
+.submit-btn {
+   background: #e6f2fa;
+  border: 2px solid #a9bbd0;
+  border-radius: 50px;       /* pill shape */
+  padding: 0 20px;           /* consistent padding */
+  height: 31px;              /* same height as arrow */
+  line-height: 35px;         /* center text */
+  color: #333;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: all 0.25s ease-in-out;
+  display: flex;
+  align-items: center;       /* ensures vertical alignment */
+  justify-content: center;          /* match arrows */
+}
+
+.submit-btn:hover {
+  background: #d0e8f7;           /* hover background matches arrows */
+  border-color: #313c7c;         /* subtle border change */
+  color: #111;                    /* darker text on hover */
+  transform: scale(1.05);         /* subtle pop effect */
+}
+
+
+#comments {
+  width: 100%;          /* full width of the form */
+  height: 100px;        /* fixed height */
+  resize: none;         /* disable resizing */
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+

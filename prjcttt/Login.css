@@ -1,0 +1,141 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body, html {
+  height: 100%;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+/* Left side (Login form) */
+.login-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 40px;
+  background: #ffffff;
+}
+
+.login-box {
+  max-width: 350px;
+  width: 100%;
+  text-align: center;
+}
+
+.login-box h2 {
+  margin-bottom: 10px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.login-box p {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 30px;
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.options {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.options input {
+  margin-right: 8px;
+}
+
+/* General button style */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  font-family: Arial, sans-serif;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: all 0.2s ease-in-out;
+  background-color: #C3CEEA;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, 0));
+  box-shadow: rgba(255, 255, 255, 0.15) 0 1px 0 inset,
+              rgba(46, 54, 80, 0.075) 0 1px 1px;
+  margin-bottom: 10px;
+}
+
+/* Hover */
+.btn:hover {
+  background-color: #313c7c;
+  border-color: #5e7ece;
+}
+
+/* Focus */
+.btn:focus {
+  outline: none;
+  background-color: #C3CEEA;
+  border-color: #152b64;
+  box-shadow: rgba(165, 161, 240, 0.5) 0 0 0 .2rem;
+}
+
+/* Active */
+.btn:active {
+  background-color: #2b468b;
+  background-image: none;
+  border-color: #617cc0;
+  box-shadow: rgba(32, 40, 66, 0.125) 0 3px 5px inset;
+}
+
+/* Disabled */
+.btn:disabled {
+  opacity: .65;
+  pointer-events: none;
+  background-image: none;
+  box-shadow: none;
+}
+
+/* Admin button variation */
+.btn-admin {
+  background: #313c7c;
+  border-color: #263278;
+}
+
+.btn-admin:hover {
+  background: #040714;
+  border-color: #031681;
+}
+
+.btn-admin:focus {
+  background-color: #040714;
+  border-color: #031681;
+  box-shadow: rgba(14, 7, 81, 0.5) 0 0 0 .2rem;
+}
+.image-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #C3CEEA;
+}
+
+
